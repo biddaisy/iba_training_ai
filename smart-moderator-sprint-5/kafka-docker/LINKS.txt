@@ -1,0 +1,24 @@
+Introduction:
+
+https://habr.com/ru/articles/957824/
+
+Kafka with Docker Compose:
+
+https://medium.com/@shashikhanal/building-scalable-microservices-with-apache-kafka-and-docker-compose-064b7db89510
+
+https://medium.com/@darshak.kachchhi/setting-up-a-kafka-cluster-using-docker-compose-a-step-by-step-guide-a1ee5972b122
+
+UI:
+https://medium.com/@caoyang1024/setup-local-kafka-cluster-with-kafka-ui-enabled-using-docker-desktop-9293f733cf28
+
+Documentation (must read!)
+
+https://hub.docker.com/r/apache/kafka
+
+https://dev.to/deeshath/apache-kafka-kraft-mode-setup-5nj
+
+https://docs.docker.com/guides/kafka/
+
+https://codingjigs.com/a-practical-guide-to-setting-up-a-6-node-kraft-based-kafka-cluster/
+
+https://codingjigs.com/setting-up-a-single-node-kafka-cluster-using-kraft-mode-no-more-zookeeper-dependency/

@@ -1,0 +1,49 @@
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: mongodb
+    restart: always
+    ports:
+      - "27019:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example123
+    volumes:
+      - mongo_data:/data/db
+
+  mongo-express:
+    image: mongo-express:1.0.2
+    container_name: mongo-express
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      # MongoDB connection settings
+      ME_CONFIG_MONGODB_ADMINUSERNAME: root
+      ME_CONFIG_MONGODB_ADMINPASSWORD: example123
+      ME_CONFIG_MONGODB_SERVER: mongodb
+
+      # Mongo-express web interface credentials
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: pass123
+
+      # Or if you want to disable authentication completely:
+      # ME_CONFIG_BASICAUTH: false
+    depends_on:
+      - mongodb
+
+  smart-moderator:
+    image: smart-moderator:1.0.0 # <-- your Spring Boot image
+    container_name: smart-moderator
+    build:
+      context: ..
+    restart: always
+    depends_on:
+      - mongodb
+    env_file: C:/Users/rm_jo/OneDrive/Personal/IBA/Training/WS4.Telegram_AI/dev_2.env
+    environment:
+      MONGO_URI: mongodb://root:example123@mongodb:27017
+#      PROFILE_NAME: mongo-sync
+volumes:
+  mongo_data:
+    name: mongo_data

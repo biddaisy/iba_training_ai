@@ -1,0 +1,7 @@
+[
+  { "chatId": -5092560216, "rule": "Deny messages that contain phone numbers, email addresses, social media handles, physical addresses, or any other direct contact information. This includes: - Phone numbers in any format (international, local, with/without spaces/dashes) \n - Email addresses (anything with @ symbol) \n - Social media profiles (@username, facebook.com/, instagram.com/, etc.) \n - Website URLs with contact purposes \n - Physical addresses, PO boxes, or location details \n - Any text that appears to be sharing contact details" },
+  { "chatId": -5092560216, "rule": "Deny messages that are not fully in English" },
+  { "chatId": -5092560216, "rule": "Deny messages that have fewer than 2 characters" },
+  { "chatId": -5092560216, "rule": "Deny messages that are impolite" }
+]
+

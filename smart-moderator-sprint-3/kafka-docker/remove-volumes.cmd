@@ -1,0 +1,1 @@
+REM podman volume rm kafka-docker_kafka-data-1 kafka-docker_kafka-data-2

@@ -1,0 +1,1 @@
+docker run -it --rm --name moderator --env-file "<env file with path>" smart-moderator:1.0.0

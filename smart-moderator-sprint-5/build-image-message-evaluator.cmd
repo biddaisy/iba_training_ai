@@ -1,0 +1,1 @@
+docker build --no-cache -f Dockerfile.message-evaluator -t smart-moderator-evaluator:1.0.0 .

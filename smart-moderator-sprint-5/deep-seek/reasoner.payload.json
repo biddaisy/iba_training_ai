@@ -1,0 +1,15 @@
+{
+  "model": "deepseek-reasoner",
+  "temperature": 0,
+  "max_tokens": 256,
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a strict classifier. Reply with exactly one word: ALLOW or DENY. Do not explain. Do not output reasoning. Only output ALLOW or DENY."
+    },
+    {
+      "role": "user",
+      "content": "RULE: 'Text must not contain a phone number' TEXT: 'I can be reached at +375 fourty for 7147 two thre 3'"
+    }
+  ]
+}

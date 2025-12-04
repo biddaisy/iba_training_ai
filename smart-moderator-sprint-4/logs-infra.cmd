@@ -1,0 +1,1 @@
+docker-compose logs -f kafka1 kafka2 mongodb

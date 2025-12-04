@@ -1,0 +1,36 @@
+services:
+  moderator-bot:
+    image: smart-moderator-bot:1.0.0
+    container_name: smart-moderator-bot
+    environment:
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: "kafka1:29092,kafka2:29093"
+      SPRING_DATA_MONGODB_HOST: mongodb
+      SPRING_DATA_MONGODB_PORT: 27017
+    env_file: C:/Users/rm_jo/OneDrive/Personal/IBA/Training/WS4.Telegram_AI/dev_3.env
+    depends_on:
+      - mongodb
+      - kafka-init
+    networks:
+      - app-network
+
+  message-evaluator:
+    image: smart-moderator-evaluator:1.0.0
+    container_name: smart-moderator-evaluator
+    environment:
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: "kafka1:29092,kafka2:29093"
+      MONGO_URI: "mongodb://root:example123@mongodb:27017"
+    depends_on:
+      - mongodb
+      - kafka-init
+    networks:
+      - app-network
+
+# Include Apache Kafka and MongoDB compose file
+include:
+  - path: ./kafka-docker/docker-compose.yml
+  - path: ./mongodb-docker/docker-compose.yml
+
+networks:
+  app-network:
+    driver: bridge
+    name: app-network

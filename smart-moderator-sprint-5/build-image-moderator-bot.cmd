@@ -1,0 +1,1 @@
+docker build --no-cache -f Dockerfile.moderator-bot -t smart-moderator-bot:1.0.0 .

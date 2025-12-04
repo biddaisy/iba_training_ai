@@ -1,0 +1,17 @@
+# Build stage
+FROM ibm-semeru-runtimes:open-jdk-25.0.0_36-jdk-jammy as builder
+WORKDIR /app
+COPY ./ /app/
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends dos2unix && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN dos2unix mvnw && chmod +x mvnw
+
+RUN ./mvnw clean package
+
+# Runtime stage
+FROM ibm-semeru-runtimes:open-jdk-25.0.0_36-jre-jammy
+COPY --from=builder /app/message-evaluator/target/message-evaluator-1.0.0.jar app.jar
+ENTRYPOINT ["java","--enable-preview", "-jar","/app.jar"]

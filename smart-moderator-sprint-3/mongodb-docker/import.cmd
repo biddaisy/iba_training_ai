@@ -1,0 +1,1 @@
+type sample.stop.words.json  | podman exec -i mongodb mongoimport --uri="mongodb://root:example123@localhost:27017/moderator_db?authSource=admin" --collection=stop_words --jsonArray

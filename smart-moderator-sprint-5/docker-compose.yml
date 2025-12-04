@@ -1,0 +1,38 @@
+services:
+  moderator-bot:
+    image: smart-moderator-bot:1.0.0
+    container_name: smart-moderator-bot
+    build:
+      context: .
+      dockerfile: Dockerfile.moderator-bot
+    depends_on:
+      - mongodb
+      - kafka-init
+    networks:
+      - app-network
+    env_file:
+      - C:/Users/rm_jo/OneDrive/Personal/IBA/Training/WS4.Telegram_AI/dev_5.1.env
+
+  message-evaluator:
+    image: smart-moderator-evaluator:1.0.0
+    container_name: smart-moderator-evaluator
+    build:
+      context: .
+      dockerfile: Dockerfile.message-evaluator
+    depends_on:
+      - mongodb
+      - kafka-init
+    networks:
+      - app-network
+    env_file:
+      - C:/Users/rm_jo/OneDrive/Personal/IBA/Training/WS4.Telegram_AI/dev_5.1.env
+
+# Include Apache Kafka and MongoDB compose file
+include:
+  - path: ./kafka-docker/docker-compose.yml
+  - path: ./mongodb-docker/docker-compose.yml
+
+networks:
+  app-network:
+    driver: bridge
+    name: app-network
